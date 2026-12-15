@@ -140,7 +140,7 @@ Fasse den Arbeitsprozess in diesem Chat zusammen: Ziel, Schritte, nötige Infos 
 
 <div class="baustein">
 
-### Ziel 1: Instruktion für Projekt oder Agent
+### Ziel 1: Instruktion für Projekt oder Agent (früher CustomGPT)
 
 ```
 # Output
@@ -162,7 +162,7 @@ Recherchiere zuerst im Internet aktuelle Infos dazu, wie gute Skills aufgebaut s
 
 </div>
 
-<p class="baukasten-danach"><strong>Und dann:</strong> Kopiere die Instruktion bei Projekt oder Agent ins Feld für Anweisungen. Die Skill-Datei lädst du in den Einstellungen unter Skills hoch oder speicherst sie direkt aus dem Chat, wenn dein Tool das anbietet.</p>
+<p class="baukasten-danach"><strong>Und dann:</strong> Kopiere die Instruktion bei Projekt oder Agent (früher CustomGPT) ins Feld für Anweisungen. Die Skill-Datei lädst du in den Einstellungen unter Skills hoch oder speicherst sie direkt aus dem Chat, wenn dein Tool das anbietet.</p>
 
 ::: tipp
 **Viele gute Beispiele für Assistenz-Prompts** findest du bei Felix Schlenther unter [ai-first.ai/ai-assistenten](https://ai-first.ai/ai-assistenten) (Gratis-Registrierung erforderlich)
