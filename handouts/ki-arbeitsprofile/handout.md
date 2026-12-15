@@ -1,7 +1,7 @@
 ---
-titel: KI-Arbeitsprofile bauen
+titel: Projekte, Assistenzen, Skills
 label: Handout
-stand: 29. Oktober 2026
+stand: 15. Dezember 2026
 pdf_name: ki-arbeitsprofile-bauen
 beschreibung: Was Projekte, Assistenzen und Skills sind, wie sie bei dir heißen und wie du sie mit Prompts schnell baust.
 kurzlink: juliajunge.de/go/arbeitsprofile
@@ -9,7 +9,7 @@ format: quer
 stil: arbeitsprofile
 ---
 
-## Was sind KI-Arbeitsprofile?
+## Was sind Projekte, Assistenzen und Skills?
 
 ::::: karten
 
@@ -44,8 +44,8 @@ stil: arbeitsprofile
 ## So heißen die Funktionen in den gängigen Tools
 
 <div class="funktionen">
-<div class="funktionen-rahmen"><table class="funktionen-tabelle"><thead><tr><th scope="col">Tool</th><th scope="col">Persönliche Anweisungen <span class="kopf-zusatz">(überall gratis)</span></th><th scope="col">Projekt</th><th scope="col">Assistenz</th><th scope="col">Skills</th></tr></thead><tbody><tr><th scope="row">ChatGPT</th><td><strong>Einstellungen &gt; Personalisierung</strong></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 5 Dateien pro Projekt</span></td><td><strong>CustomGPTs</strong><span class="info">Wird am 11.12.2026 abgeschaltet</span></td><td><strong>Skills</strong> <span class="kapsel kapsel--bezahlt">nur bezahlt</span><span class="info">Ab der Plus-Lizenz</span></td></tr><tr><th scope="row">Microsoft 365 Copilot (Basic) <span class="kapsel kapsel--gratis">ohne Copilot-Zusatzlizenz</span><span class="info">Freischaltung durch die IT-Administration</span></th><td><strong>Einstellungen &gt; Personalisierung &gt; Anpassen von Copilot</strong></td><td><strong>Notizbücher</strong></td><td><strong>Agents</strong><span class="info">Mit Firmendaten nur mit Lizenz</span></td><td><strong>Skills</strong> <span class="kapsel kapsel--angekuendigt">angekündigt</span></td></tr><tr><th scope="row">Langdock <span class="kapsel kapsel--bezahlt">nur bezahlt</span><span class="info">7 Tage Testzugang</span></th><td><strong>Kontoeinstellungen &gt; Custom Instructions</strong></td><td><strong>Projekte</strong></td><td><strong>Agenten</strong></td><td><strong>Skills</strong></td></tr><tr><th scope="row">Claude</th><td><strong>Einstellungen &gt; Konto &gt; Anweisungen</strong></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 5 Projekte</span></td><td></td><td><strong>Skills</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Unter Anpassen &gt; Skills</span></td></tr><tr><th scope="row">Mistral Vibe</th><td><strong>Kontext &gt; Anweisungen</strong><span class="info">Memory unter Datenschutz</span></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 2 Projekte</span></td><td></td><td><strong>Skills</strong> <span class="kapsel kapsel--gratis">auch gratis</span></td></tr></tbody></table></div>
-<p class="funktionen-hinweis">Stand: Oktober 2026. Die Anbieter ändern ihre Angebote häufig.</p>
+<div class="funktionen-rahmen"><table class="funktionen-tabelle"><thead><tr><th scope="col">Tool</th><th scope="col">Persönliche Anweisungen <span class="kopf-zusatz">(überall gratis)</span></th><th scope="col">Projekt</th><th scope="col">Assistenz</th><th scope="col">Skills</th></tr></thead><tbody><tr><th scope="row">ChatGPT</th><td><strong>Einstellungen &gt; Personalisierung</strong></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 5 Dateien pro Projekt</span></td><td><strong>CustomGPTs</strong><span class="info">Wird am 11.12.2026 abgeschaltet</span></td><td><strong>Skills</strong> <span class="kapsel kapsel--bezahlt">nur bezahlt</span><span class="info">Ab der Plus-Lizenz</span></td></tr><tr><th scope="row">Microsoft 365 Copilot (Basic) <span class="kapsel kapsel--gratis">ohne Copilot-Zusatzlizenz</span><span class="info">Freischaltung durch die IT-Administration</span></th><td><strong>Einstellungen &gt; Personalisierung &gt; Anpassen von Copilot</strong></td><td><strong>Notizbücher / Projekte / Arbeitsbereiche</strong></td><td><strong>Agents</strong><span class="info">Mit Firmendaten nur mit Zusatzlizenz</span></td><td><strong>Skills</strong><span class="info">unter Plugins</span></td></tr><tr><th scope="row">Langdock <span class="kapsel kapsel--bezahlt">nur bezahlt</span><span class="info">7 Tage Testzugang</span></th><td><strong>Kontoeinstellungen &gt; Custom Instructions</strong></td><td><strong>Projekte</strong></td><td><strong>Agenten</strong></td><td><strong>Skills</strong></td></tr><tr><th scope="row">Claude</th><td><strong>Einstellungen &gt; Konto &gt; Anweisungen</strong></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 5 Projekte</span></td><td></td><td><strong>Skills</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Unter Plugins &gt; Skills</span></td></tr><tr><th scope="row">Mistral Vibe</th><td><strong>Kontext &gt; Anweisungen</strong><span class="info">Memory unter Datenschutz</span></td><td><strong>Projekte</strong> <span class="kapsel kapsel--gratis">auch gratis</span><span class="info">Gratis: höchstens 2 Projekte</span></td><td></td><td><strong>Skills</strong> <span class="kapsel kapsel--gratis">auch gratis</span></td></tr></tbody></table></div>
+<p class="funktionen-hinweis">Stand: Dezember 2026. Die Anbieter ändern ihre Angebote häufig.</p>
 </div>
 
 <!--seitenumbruch-->

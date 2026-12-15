@@ -111,6 +111,6 @@ Video und mehr zum Thema: > [juliajunge.de/custom-instructions](https://www.juli
 
 - [Blogbeitrag mit Video: Custom Instructions Schritt für Schritt](https://www.juliajunge.de/custom-instructions/)
 - [Handout: Bessere Prompts mit KLARO](https://juliajunge.github.io/handouts/bessere-prompts-mit-klaro/)
-- [Handout: KI-Arbeitsprofile bauen](https://juliajunge.github.io/handouts/ki-arbeitsprofile/)
+- [Handout: Projekte, Assistenzen, Skills](https://juliajunge.github.io/handouts/ki-arbeitsprofile/)
 
 </div>
