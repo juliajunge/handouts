@@ -722,7 +722,11 @@ body.bilder .kernsatz { background: var(--jj-green-light); padding: 24px 28px; m
 .funktionen-tabelle thead th { background: var(--jj-green-dark); color: var(--jj-white); text-align: left; padding: 10px 12px; font-size: .8em; letter-spacing: .1em; text-transform: uppercase; }
 .funktionen-tabelle td, .funktionen-tabelle tbody th { padding: 10px 12px; vertical-align: top; text-align: left; background: #EDEDDF; }
 .funktionen-tabelle tr:nth-child(even) td, .funktionen-tabelle tr:nth-child(even) th { background: #F7F7F1; }
-.funktionen-tabelle tbody th { width: 20%; }
+.funktionen-tabelle thead th:nth-child(1), .funktionen-tabelle tbody th { width: 24%; }
+.funktionen-tabelle thead th:nth-child(2) { width: 22%; }
+.funktionen-tabelle thead th:nth-child(3) { width: 22%; }
+.funktionen-tabelle thead th:nth-child(4) { width: 18%; }
+.funktionen-tabelle thead th:nth-child(5) { width: 14%; }
 .funktionen-tabelle td strong { font-weight: 600; }
 .funktionen-tabelle .info { display: block; font-size: .9em; margin-top: 2px; }
 .funktionen-tabelle tbody th .info { font-weight: 400; }
@@ -779,7 +783,6 @@ body.bilder .kernsatz { background: var(--jj-green-light); padding: 24px 28px; m
   .funktionen { margin-bottom: 0; break-inside: avoid; }
   .funktionen-tabelle { min-width: 0; table-layout: fixed; font-size: 9pt; line-height: 1.3; }
   .funktionen-tabelle thead th { padding: 4pt 7pt; font-size: 7.5pt; }
-  .funktionen-tabelle thead th:first-child { width: 20%; }
   .funktionen-tabelle td, .funktionen-tabelle tbody th { padding: 4pt 7pt; }
   .funktionen-tabelle .info { margin-top: 0; }
   .funktionen .kapsel { font-size: 7.5pt; }
