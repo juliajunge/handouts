@@ -57,7 +57,6 @@ jobs:
   # Alte Adressen juliajunge.github.io/handouts/…
   weiterleitungen:
     needs: bauen
-    if: false # erst einschalten, wenn die neuen Adressen live geprüft sind
     runs-on: ubuntu-latest
     environment:
       name: github-pages
