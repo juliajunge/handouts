@@ -6,7 +6,7 @@
 <title>{{ titel }} – Julia Junge</title>
 {% if beschreibung %}<meta name="description" content="{{ beschreibung }}">{% endif %}
 {% set og_art = "website" %}{% include "teilen.html.j2" %}
-<link rel="canonical" href="{{ adresse }}{{ pfad }}">
+{% if pfad %}{# Sammelseiten sind absichtlich nirgends verlinkt und sollen nicht in Suchmaschinen stehen #}<meta name="robots" content="noindex, nofollow">{% else %}<link rel="canonical" href="{{ adresse }}{{ pfad }}">{% endif %}
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ basis }}vorlage/bilder/apple-touch-icon.png">

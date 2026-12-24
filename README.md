@@ -181,7 +181,7 @@ Ohne `kurz:` steht auf der Karte die `beschreibung` aus dem Handout – längere
 
 ## Sammelseiten (nicht verlinkt)
 
-Kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop, stehen in `sammelseiten.yml`. Von der Hauptübersicht aus sind sie nicht verlinkt – nur wer die Adresse kennt, kommt hin. Aufbau wie `bereiche.yml`, plus `pfad` (Adresse), `titel`, `label`, `einleitung` und optional `bild` und `beschreibung` (ein Satz für Suchmaschinen). Einzelne Handouts aus einer Gruppe trägst du mit `- handout: registrierung/claude` ein.
+Kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop, stehen in `sammelseiten.yml`. Von der Hauptübersicht aus sind sie nicht verlinkt – nur wer die Adresse kennt, kommt hin. Aufbau wie `bereiche.yml`, plus `pfad` (Adresse), `titel`, `label`, `einleitung` und optional `bild` und `beschreibung` (ein Satz für die Vorschau beim Teilen). Suchmaschinen nehmen Sammelseiten nicht auf. Einzelne Handouts aus einer Gruppe trägst du mit `- handout: registrierung/claude` ein.
 
 - Registrierung + KI-Training abschalten: https://www.juliajunge.de/handouts/registrierung/
 

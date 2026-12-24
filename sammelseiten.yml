@@ -1,9 +1,10 @@
 # Sammelseiten: kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop.
 # Sie sind von der Hauptübersicht aus NICHT verlinkt – nur wer die Adresse kennt, findet sie.
+# Suchmaschinen nehmen sie nicht auf (noindex).
 #   pfad:        Adresse unter …/handouts/, z. B. registrierung → https://www.juliajunge.de/handouts/registrierung/
 #                (darf nicht schon ein Handout sein)
 #   titel, label (Etikett über dem Titel), einleitung (optional)
-#   beschreibung: optional, ein Satz für Suchmaschinen und die Vorschau beim Teilen
+#   beschreibung: optional, ein Satz für die Vorschau beim Teilen
 #   bild, bild_alt: optional, Pfad zu einem Bild in einem Handout-Ordner
 #   bereiche:    genau wie in bereiche.yml; einzelne Handouts einer Gruppe gehen auch, z. B. - handout: registrierung/claude
 
