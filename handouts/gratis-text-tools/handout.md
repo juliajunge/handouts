@@ -52,7 +52,7 @@ Du willst ohne Registrierung datensparsam arbeiten? Teste [duck.ai](https://duck
 
 Zahlreiche Anbieter nutzen die großen KI-Modelle (ChatGPT, Claude, Mistral etc.), speichern deine Nutzungsdaten aber sicher und verwenden sie nicht zum Training. Sie bieten eine Auftragsverarbeitung und oft Hosting auf europäischen oder deutschen Servern. Dazu kommen Team-Funktionen wie teilbare Prompt-Bibliotheken und Assistenzen. Anbieter sind zum Beispiel Langdock, Nele oder Fobizz.
 
-&gt; [Übersicht der Anbieter](https://www.juliajunge.de/go/reseller)
+&gt; [Übersicht der Anbieter](https://www.juliajunge.de/handouts/ki-reseller-vergleich/)
 
 Für hohen Datenschutz, besonders bei Gesundheitsdaten oder Daten Minderjähriger, brauchst du selbst gehostete Modelle oder US-unabhängige Cloud-Lösungen wie [sozial-ki.de](https://www.sozial-ki.de).
 

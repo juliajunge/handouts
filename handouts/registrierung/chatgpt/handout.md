@@ -56,7 +56,7 @@ Dieses Handout führt dich Schritt für Schritt durch die **Registrierung** und 
 3. ### Benutzerdefinierte Anweisungen einrichten
    **Einstellungen → Personalisierung**, weiter unten **Benutzerdefinierte Anweisungen**: Oben schreibst du, wie ChatGPT antworten soll (z. B. einfache Sprache, kritisch, mit Beispielen). Darunter folgen **Spitzname**, **Beruf** und **Mehr über dich** (z. B. Organisation, Zielgruppe).
 
-   Ausführliche Anleitung: [juliajunge.de/custom-instruction](https://www.juliajunge.de/custom-instruction)
+   Ausführliche Anleitung: [juliajunge.de/custom-instructions](https://www.juliajunge.de/custom-instructions/)
 
    <img class="klein" src="07-individuelle-hinweise.png" alt="Fenster ChatGPT individuell konfigurieren">
 :::

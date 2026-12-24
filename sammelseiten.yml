@@ -1,6 +1,6 @@
 # Sammelseiten: kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop.
 # Sie sind von der Hauptübersicht aus NICHT verlinkt – nur wer die Adresse kennt, findet sie.
-#   pfad:        Adresse unter …/handouts/, z. B. registrierung → https://juliajunge.github.io/handouts/registrierung/
+#   pfad:        Adresse unter …/handouts/, z. B. registrierung → https://www.juliajunge.de/handouts/registrierung/
 #                (darf nicht schon ein Handout sein)
 #   titel, label (Etikett über dem Titel), einleitung (optional)
 #   bild, bild_alt: optional, Pfad zu einem Bild in einem Handout-Ordner

@@ -112,7 +112,7 @@ KI-generierte Texte und Bilder genießen **kein Urheberrecht**. Dennoch gibt es 
 21. Wir teilen Erfahrungen und Erkenntnisse über unsere Organisation hinaus auf Treffen, Konferenzen oder in Schulungen, um den **gemeinwohlorientierten Einsatz von KI gemeinsam zu gestalten**.
 
 ::: nurdruck
-&gt; Zum Weiterlesen (Lesetipps, Leitlinien anderer Organisationen, rechtliche Grundlagen): [juliajunge.github.io/handouts/leitlinien-ki-nutzung/#weiterlesen](https://juliajunge.github.io/handouts/leitlinien-ki-nutzung/#weiterlesen)
+&gt; Zum Weiterlesen (Lesetipps, Leitlinien anderer Organisationen, rechtliche Grundlagen): [juliajunge.de/handouts/leitlinien-ki-nutzung/#weiterlesen](https://www.juliajunge.de/handouts/leitlinien-ki-nutzung/#weiterlesen)
 :::
 
 ::: weiterlesen
@@ -120,10 +120,10 @@ KI-generierte Texte und Bilder genießen **kein Urheberrecht**. Dennoch gibt es 
 
 ### Lesetipps aus dem Blog
 
-- [Warum wir KI nicht trainieren und andere Irrtümer](https://www.juliajunge.de/2024/08/01/die-3-groessten-irrtuemer-ueber-ki/)
+- [Warum wir KI nicht trainieren und andere Irrtümer](https://www.juliajunge.de/die-3-groessten-ki-irrtuemer/)
 - [Datenschutz und KI: 7 Merksätze](https://www.juliajunge.de/datenschutz-und-ki-7-merksatze/)
-- [Tool-Tipps für den Beginn](https://www.juliajunge.de/2025/05/05/ki-tools/)
-- [Leitfaden zur Einführung von Generativer KI in Non-Profit-Organisationen](https://juliajunge.github.io/handouts/leitfaden-ki-einfuehrung/)
+- [Tool-Tipps für den Beginn](https://www.juliajunge.de/ki-tools/)
+- [Leitfaden zur Einführung von Generativer KI in Non-Profit-Organisationen](https://www.juliajunge.de/handouts/leitfaden-ki-einfuehrung/)
 
 ### Ethik
 

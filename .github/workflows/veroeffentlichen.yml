@@ -1,3 +1,9 @@
+# Baut die Handouts und legt sie als handouts.zip in den Release „website“.
+# Von dort holt sie die Website (Repository website_juliajunge, Action „Website veröffentlichen“)
+# und lädt sie zu JPBerlin hoch: https://www.juliajunge.de/handouts/
+#
+# Das passiert tagsüber jede Stunde automatisch. Schneller geht es, wenn dort die
+# Action „Website veröffentlichen“ von Hand gestartet wird (Probelauf ausschalten).
 name: Handouts bauen und veröffentlichen
 
 on:
@@ -6,13 +12,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # für den Release
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   bauen:
@@ -29,12 +35,29 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Webseiten und PDFs bauen
         run: python build.py
+      - name: Für die Website bereitlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # version.txt sagt der Website, aus welchem Stand die Dateien gebaut sind
+          echo "$GITHUB_SHA" > site/version.txt
+          (cd site && zip -qr ../handouts.zip . -x index.html .nojekyll)
+          gh release view website > /dev/null 2>&1 || gh release create website \
+            --title "Handouts für juliajunge.de" \
+            --notes "Wird automatisch bei jeder Änderung ersetzt. Die Website holt sich handouts.zip von hier."
+          gh release upload website handouts.zip --clobber
+          gh release upload website site/version.txt --clobber
+      - name: Weiterleitungen für die alten GitHub-Adressen bauen
+        run: python weiterleitungen.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: pages
 
-  veroeffentlichen:
+  # Alte Adressen juliajunge.github.io/handouts/…
+  weiterleitungen:
     needs: bauen
+    if: false # erst einschalten, wenn die neuen Adressen live geprüft sind
     runs-on: ubuntu-latest
     environment:
       name: github-pages

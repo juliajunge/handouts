@@ -24,6 +24,8 @@ HANDOUTS = ROOT / "handouts"
 VORLAGE = ROOT / "vorlage"
 SITE = ROOT / "site"
 INTERAKTIV = ROOT / "interaktiv"
+# Dort liegen die Handouts nach dem Hochladen
+ADRESSE = "https://www.juliajunge.de/handouts/"
 
 
 def container(md, name, oeffnen, schliessen="</div>\n"):
@@ -126,8 +128,9 @@ def baue_seiten():
     kopiere_interaktiv()
 
     env = Environment(loader=FileSystemLoader(VORLAGE), autoescape=True)
-    # Prüfsumme hängt an der CSS-Adresse, damit Browser nach Änderungen nicht die alte Datei aus dem Zwischenspeicher nehmen
-    env.globals["css_version"] = hashlib.sha1((VORLAGE / "handout.css").read_bytes()).hexdigest()[:8]
+    env.globals["adresse"] = ADRESSE
+    # Prüfsumme hängt an der Adresse von CSS und Skripten, damit Browser nach Änderungen nicht die alte Datei aus dem Zwischenspeicher nehmen
+    env.globals["version"] = lambda datei: hashlib.sha1((VORLAGE / datei).read_bytes()).hexdigest()[:8]
     seite = env.get_template("handout.html.j2")
     md = markdown()
     alle = []
@@ -180,7 +183,7 @@ def baue_seiten():
     for h in rest_handouts:
         print(f"Hinweis: '{h['titel']}' steht in keinem Bereich in bereiche.yml und erscheint unter „Weitere Handouts“")
     (SITE / "index.html").write_text(
-        uebersicht.render(titel="Handouts", label="Material", basis="", sprungmarken=True,
+        uebersicht.render(titel="Handouts", label="Material", basis="", pfad="", sprungmarken=True,
                           bereiche=bereiche, handouts=rest_handouts, werkzeuge=rest_werkzeuge),
         encoding="utf-8",
     )
@@ -227,7 +230,7 @@ def baue_sammelseiten(vorlage, eintraege, alle, werkzeuge):
                 sys.exit(f"sammelseiten.yml: Bild '{bild}' gibt es nicht unter handouts/")
         (ziel / "index.html").write_text(
             vorlage.render(titel=s["titel"], label=s.get("label", "Material"), einleitung=s.get("einleitung", ""),
-                           bild=bild, bild_alt=s.get("bild_alt", ""), basis=basis, sprungmarken=False,
+                           bild=bild, bild_alt=s.get("bild_alt", ""), basis=basis, pfad=f"{pfad}/", sprungmarken=False,
                            bereiche=bereiche, handouts=[], werkzeuge=[]),
             encoding="utf-8",
         )

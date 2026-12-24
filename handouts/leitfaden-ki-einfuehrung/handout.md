@@ -414,7 +414,7 @@ Wir ermutigen Mitarbeitende, ihre Erfahrungen auf Konferenzen oder in Publikatio
 <h2>Julia Junge</h2>
 <p><strong>Trainerin und Organisationscoach · KI-Bildung für NGOs und Vereine</strong></p>
 <div class="strich"></div>
-<a class="knopf url-sichtbar" href="https://juliajunge.de">&gt; juliajunge.de</a>
+<a class="knopf url-sichtbar" href="https://www.juliajunge.de/">&gt; juliajunge.de</a>
 </div>
 </section>
 

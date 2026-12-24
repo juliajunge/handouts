@@ -89,7 +89,7 @@ Erstelle danach eine fertige Custom Instruction (max. 1000 Zeichen), passend zu 
 - Sprache, Stil und Formulierungen
 ```
 
-> Dein Tool kann keine Custom Instructions? Speicher deinen Text in einem Dokument auf dem Desktop und kopiere ihn in jeden neuen Chat. Wo du die Einstellung in ChatGPT, Claude und Mistral findest, zeigen dir die > [Registrierungs-Handouts](https://juliajunge.github.io/handouts/#einrichten).
+> Dein Tool kann keine Custom Instructions? Speicher deinen Text in einem Dokument auf dem Desktop und kopiere ihn in jeden neuen Chat. Wo du die Einstellung in ChatGPT, Claude und Mistral findest, zeigen dir die > [Registrierungs-Handouts](https://www.juliajunge.de/handouts/#einrichten).
 
 ## Und die Memory-Funktion?
 
@@ -110,7 +110,7 @@ Video und mehr zum Thema: > [juliajunge.de/custom-instructions](https://www.juli
 ## Weiterlesen
 
 - [Blogbeitrag mit Video: Custom Instructions Schritt für Schritt](https://www.juliajunge.de/custom-instructions/)
-- [Handout: Bessere Prompts mit KLARO](https://juliajunge.github.io/handouts/bessere-prompts-mit-klaro/)
-- [Handout: Projekte, Assistenzen, Skills](https://juliajunge.github.io/handouts/ki-arbeitsprofile/)
+- [Handout: Bessere Prompts mit KLARO](https://www.juliajunge.de/handouts/bessere-prompts-mit-klaro/)
+- [Handout: Projekte, Assistenzen, Skills](https://www.juliajunge.de/handouts/ki-arbeitsprofile/)
 
 </div>

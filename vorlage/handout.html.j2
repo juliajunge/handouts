@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titel }} – Handout von Julia Junge</title>
 {% if beschreibung %}<meta name="description" content="{{ beschreibung }}">{% endif %}
+<link rel="canonical" href="{{ adresse }}{{ slug }}/">
 <link rel="icon" href="{{ wurzel }}vorlage/bilder/favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ wurzel }}vorlage/bilder/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ wurzel }}vorlage/bilder/apple-touch-icon.png">
-<link rel="stylesheet" href="{{ wurzel }}vorlage/handout.css?v={{ css_version }}">
+<link rel="stylesheet" href="{{ wurzel }}vorlage/handout.css?v={{ version('handout.css') }}">
 </head>
 <body class="{% if stil %}{{ stil }} {% endif %}{% if format == 'quer' %}quer {% endif %}{% if mehrseitig %}mehrseitig{% endif %}">
 <main class="handout">
@@ -17,7 +18,7 @@
   <nav class="zurueck nur-web"><a href="{{ wurzel }}">&larr; zurück zur Übersicht</a></nav>
 
   <header class="kopf">
-    <a href="https://juliajunge.de"><img class="logo" src="{{ wurzel }}vorlage/bilder/logo-julia-junge.svg" alt="Julia Junge"></a>
+    <a href="https://www.juliajunge.de/"><img class="logo" src="{{ wurzel }}vorlage/bilder/logo-julia-junge.svg" alt="Julia Junge"></a>
     <div class="aktionen nur-web">
       <a class="knopf" href="{{ pdf_datei }}" download>&gt; PDF herunterladen</a>
       {% if word_datei %}<a class="knopf" href="{{ word_datei }}" download>&gt; Word zum Bearbeiten</a>{% endif %}
@@ -43,7 +44,7 @@
   <footer class="fuss {{ klasse }}">
     <div class="drachenlinie" aria-hidden="true"><span></span><img src="{{ wurzel }}vorlage/bilder/logo-julia-junge.svg" alt=""></div>
     {# Im Druck verweist der Fuß auf den Newsletter: die Adresse nennt die Website gleich mit, ohne zusätzliche Zeile #}
-    <span>{% if newsletter and klasse == "fuss--druck" %}<a href="https://www.juliajunge.de/newsletter/">&gt; Newsletter: juliajunge.de/newsletter</a>{% else %}<a href="https://juliajunge.de">&gt; juliajunge.de</a>{% endif %}{% if kurzlink %} · Online: {{ kurzlink }}{% endif %}{% if klasse == "fuss--web" %}<a class="fuss-impressum" href="https://www.juliajunge.de/kontakt-und-impressum/">&gt; Impressum</a><a class="fuss-impressum" href="https://www.juliajunge.de/datenschutzerklaerung/">&gt; Datenschutz</a>{% endif %}</span>
+    <span>{% if newsletter and klasse == "fuss--druck" %}<a href="https://www.juliajunge.de/newsletter-kiforgood/">&gt; Newsletter: juliajunge.de/newsletter</a>{% else %}<a href="https://www.juliajunge.de/">&gt; juliajunge.de</a>{% endif %}{% if kurzlink %} · Online: {{ kurzlink }}{% endif %}{% if klasse == "fuss--web" %}<a class="fuss-impressum" href="https://www.juliajunge.de/kontakt-und-impressum/">&gt; Impressum</a><a class="fuss-impressum" href="https://www.juliajunge.de/datenschutzerklaerung/">&gt; Datenschutz</a>{% endif %}</span>
     <span class="fuss-rechts"><span>{% if quelle %}{{ quelle }}{% else %}Autorin: Julia Junge · Stand: {{ stand }} · keine Gewähr{% endif %}</span>{% if lizenz != "cc0" %}<img src="{{ wurzel }}vorlage/bilder/cc-by-sa.png" alt="Lizenz CC BY-SA">{% endif %}</span>
   </footer>
   {% endmacro %}
@@ -67,25 +68,6 @@
 
   {{ fuss("fuss--web") }}
 </main>
-<script>
-/* Prompt-Kästen (Codeblöcke): Knopf zum Kopieren, nur Webansicht */
-document.querySelectorAll(".inhalt pre").forEach(function (pre) {
-  var knopf = document.createElement("button");
-  knopf.type = "button";
-  knopf.className = "knopf prompt-kopieren nur-web";
-  knopf.textContent = "> Prompt kopieren";
-  knopf.addEventListener("click", function () {
-    navigator.clipboard.writeText(pre.innerText).then(function () {
-      knopf.textContent = "Kopiert";
-      setTimeout(function () { knopf.textContent = "> Prompt kopieren"; }, 2000);
-    });
-  });
-  var kasten = document.createElement("div");
-  kasten.className = "prompt-kasten";
-  pre.parentNode.insertBefore(kasten, pre);
-  kasten.appendChild(knopf);
-  kasten.appendChild(pre);
-});
-</script>
+<script src="{{ wurzel }}vorlage/handout.js?v={{ version('handout.js') }}"></script>
 </body>
 </html>

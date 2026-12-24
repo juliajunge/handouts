@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titel }} – Julia Junge</title>
+<link rel="canonical" href="{{ adresse }}{{ pfad }}">
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ basis }}vorlage/bilder/apple-touch-icon.png">
-<link rel="stylesheet" href="{{ basis }}vorlage/handout.css?v={{ css_version }}">
+<link rel="stylesheet" href="{{ basis }}vorlage/handout.css?v={{ version('handout.css') }}">
 <style>
   /* Bereiche: je eine Farbe aus dem CD – Streifen an den Karten, Nummer und Sprungmarke */
   .bereich--gelb { --bereich: var(--jj-marker); --bereich-text: var(--jj-black); }
@@ -83,7 +84,7 @@
 <body>
 <main class="handout">
   <header class="kopf">
-    <a href="https://juliajunge.de"><img class="logo" src="{{ basis }}vorlage/bilder/logo-julia-junge.svg" alt="Julia Junge"></a>
+    <a href="https://www.juliajunge.de/"><img class="logo" src="{{ basis }}vorlage/bilder/logo-julia-junge.svg" alt="Julia Junge"></a>
     <div class="aktionen">{% if basis %}<a class="knopf knopf--leise" href="{{ basis }}">&gt; Alle Handouts</a>{% endif %}<a class="knopf knopf--leise" href="#newsletter">&gt; Newsletter abonnieren</a></div>
   </header>
   <section class="hero">
@@ -198,7 +199,7 @@
   {% include "newsletter.html.j2" %}
   <footer class="fuss">
     <div class="drachenlinie" aria-hidden="true"><span></span><img src="{{ basis }}vorlage/bilder/logo-julia-junge.svg" alt=""></div>
-    <span><a href="https://juliajunge.de">&gt; juliajunge.de</a><a class="fuss-impressum" href="https://www.juliajunge.de/kontakt-und-impressum/">&gt; Impressum</a><a class="fuss-impressum" href="https://www.juliajunge.de/datenschutzerklaerung/">&gt; Datenschutz</a></span>
+    <span><a href="https://www.juliajunge.de/">&gt; juliajunge.de</a><a class="fuss-impressum" href="https://www.juliajunge.de/kontakt-und-impressum/">&gt; Impressum</a><a class="fuss-impressum" href="https://www.juliajunge.de/datenschutzerklaerung/">&gt; Datenschutz</a></span>
     <span class="fuss-rechts"><span>Autorin: Julia Junge</span><img src="{{ basis }}vorlage/bilder/cc-by-sa.png" alt="Lizenz CC BY-SA"></span>
   </footer>
 </main>

@@ -1,11 +1,11 @@
 # Handouts von Julia Junge
 
 Jedes Handout gibt es zweimal: als **Webseite** zum Lesen am Handy oder Laptop und als **druckoptimiertes PDF** (A4) zum Herunterladen.
-Beides wird bei jeder Änderung automatisch neu gebaut und veröffentlicht.
+Beides wird bei jeder Änderung automatisch neu gebaut und auf der Website bei JPBerlin veröffentlicht.
 
-- Übersicht: https://juliajunge.github.io/handouts/
-- Beispiel: https://juliajunge.github.io/handouts/ki-arbeitsprofile/
-- PDF dazu: https://juliajunge.github.io/handouts/ki-arbeitsprofile/ki-arbeitsprofile-bauen.pdf
+- Übersicht: https://www.juliajunge.de/handouts/
+- Beispiel: https://www.juliajunge.de/handouts/ki-arbeitsprofile/
+- PDF dazu: https://www.juliajunge.de/handouts/ki-arbeitsprofile/ki-arbeitsprofile-bauen.pdf
 
 Die Adressen bleiben gleich, auch wenn sich der Inhalt ändert. Kurz-URLs musst du deshalb nur einmal einrichten.
 
@@ -14,9 +14,18 @@ Die Adressen bleiben gleich, auch wenn sich der Inhalt ändert. Kurz-URLs musst 
 1. Auf github.com die Datei `handouts/<name>/handout.md` öffnen.
 2. Auf den Stift (Bearbeiten) klicken, Text ändern.
 3. **Commit changes** klicken.
-4. Nach 1–2 Minuten sind Webseite und PDF aktualisiert (Fortschritt unter dem Reiter **Actions**).
+4. Die Website übernimmt die Änderung automatisch, tagsüber innerhalb von etwa einer Stunde. Wenn es schneller gehen soll, siehe „Veröffentlichen“.
 
 Datum unter `stand:` mit ändern, damit es im Fuß stimmt.
+
+## Veröffentlichen
+
+1. Bei jeder Änderung auf `main` baut die Action „Handouts bauen und veröffentlichen“ alle Seiten und PDFs und legt sie im [Release „website“](https://github.com/juliajunge/handouts/releases/tag/website) ab (1–2 Minuten).
+2. Das Repository `website_juliajunge` schaut tagsüber jede Stunde nach und lädt Neues zu JPBerlin hoch.
+
+**Sofort hochladen:** in `website_juliajunge` unter **Actions → Neue Handouts übernehmen → Run workflow** klicken.
+
+**Alte Adressen:** `juliajunge.github.io/handouts/…` leitet auf die Website weiter (`weiterleitungen.py`). PDFs und Word-Dateien kann GitHub nicht weiterleiten, deshalb liegen sie dort in der aktuellen Fassung noch einmal.
 
 ## Ein neues Handout anlegen
 
@@ -133,7 +142,9 @@ Text …
 
 - `vorlage/` – Layout (`handout.css`), Seitengerüst, Schriften (Baloo 2, Open Sans – lokal eingebunden, keine Google-Verbindung) und Logo
 - `build.py` – baut alles nach `site/`
-- `.github/workflows/veroeffentlichen.yml` – baut bei jeder Änderung auf `main` und veröffentlicht über GitHub Pages
+- `weiterleitungen.py` – baut die Weiterleitungen für die alten GitHub-Adressen nach `pages/`
+- `.github/workflows/veroeffentlichen.yml` – baut bei jeder Änderung auf `main` und stellt das Ergebnis für die Website bereit
+- Die Website erlaubt nur Skripte aus eigenen Dateien. Skripte deshalb als `.js`-Datei nach `vorlage/` legen, nie direkt ins HTML schreiben, auch kein `onclick="…"`. Fremde Bilder und Schriften sind ebenfalls gesperrt.
 
 Lokal testen:
 
@@ -143,8 +154,6 @@ python -m playwright install chromium
 python build.py            # Webseiten + PDFs
 python build.py --ohne-pdf # nur Webseiten
 ```
-
-Einmalig nötig: unter **Settings → Pages → Build and deployment → Source** „GitHub Actions“ auswählen.
 
 ## Bereiche auf der Übersicht
 
@@ -160,7 +169,7 @@ Die Übersicht ist in vier farbige Bereiche geteilt: **KI verstehen** (gelb), **
       kurz: Schritt für Schritt …         # Kartentext, höchstens 3 Zeilen (ca. 100 Zeichen)
     - werkzeug: KI-Standortbestimmung     # Titel aus werkzeuge.yml
     - extern: Reseller-Liste              # Karte mit Link auf eine andere Seite, ohne PDF
-      link: https://www.juliajunge.de/go/reseller
+      link: https://www.juliajunge.de/handouts/ki-reseller-vergleich/
       knopf: Zur Liste                    # optional, sonst „Zur Seite“
       etikett: Blog und Webinar           # optional, kleines Etikett über dem Titel
     - kurs: "Modul 1 – Grundlagen"        # breite Werbekarte mit Bild aus vorlage/bilder/ (siehe bereiche.yml)
@@ -174,14 +183,15 @@ Ohne `kurz:` steht auf der Karte die `beschreibung` aus dem Handout – längere
 
 Kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop, stehen in `sammelseiten.yml`. Von der Hauptübersicht aus sind sie nicht verlinkt – nur wer die Adresse kennt, kommt hin. Aufbau wie `bereiche.yml`, plus `pfad` (Adresse), `titel`, `label`, `einleitung` und optional `bild`. Einzelne Handouts aus einer Gruppe trägst du mit `- handout: registrierung/claude` ein.
 
-- Registrierung + KI-Training abschalten: https://juliajunge.github.io/handouts/registrierung/
+- Registrierung + KI-Training abschalten: https://www.juliajunge.de/handouts/registrierung/
 
 ## Online-Werkzeuge auf der Übersicht
 
-Interaktive Seiten wie die [KI-Standortbestimmung](https://juliajunge.github.io/KI-Standortbestimmung/) liegen in eigenen Repos. Sie stehen in `werkzeuge.yml` (`titel`, `beschreibung`, `link`, `knopf` und optional `hinweis`) und werden in `bereiche.yml` mit `- werkzeug: <titel>` einem Bereich zugeordnet. Dort haben sie einen Rahmen statt einer Fläche und keinen PDF-Knopf. Ein Werkzeug ohne Bereich erscheint unten unter „Außerdem: zum Online-Ausfüllen“.
+Interaktive Seiten wie die [KI-Standortbestimmung](https://www.juliajunge.de/handouts/ki-standortbestimmung/) stehen in `werkzeuge.yml` (`titel`, `beschreibung`, `link`, `knopf` und optional `hinweis`) und werden in `bereiche.yml` mit `- werkzeug: <titel>` einem Bereich zugeordnet. Dort haben sie einen Rahmen statt einer Fläche und keinen PDF-Knopf. Ein Werkzeug ohne Bereich erscheint unten unter „Außerdem: zum Online-Ausfüllen“.
 
 ## Interaktive Seiten im Repo
 
 Interaktive Seiten, die du hier im Repo pflegen willst, liegen als eigenes kleines Projekt unter `interaktiv/<name>/` (HTML, CSS, JavaScript). `build.py` kopiert sie unverändert nach `…/handouts/<name>/`; Schriften, Farben, Kopf und Fuß kommen aus `vorlage/handout.css`. Auf die Übersicht kommen sie wie Online-Werkzeuge über `werkzeuge.yml` und `bereiche.yml`.
 
-- [Wie KI ihre Antworten würfelt](https://juliajunge.github.io/handouts/ki-wuerfelt/) – `interaktiv/ki-wuerfelt/`
+- [KI-Standortbestimmung](https://www.juliajunge.de/handouts/ki-standortbestimmung/) – `interaktiv/ki-standortbestimmung/`, alle Texte in `inhalt.js`
+- [Wie KI ihre Antworten würfelt](https://www.juliajunge.de/handouts/ki-wuerfelt/) – `interaktiv/ki-wuerfelt/`

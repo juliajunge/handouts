@@ -2,7 +2,7 @@
 
 Interaktive Seite für Kurse und Workshops: In fünf Stationen deckst du auf, wie ein Sprachmodell das nächste Wort findet – und dass dabei jedes Wort gewürfelt wird.
 
-- Adresse: https://juliajunge.github.io/handouts/ki-wuerfelt/
+- Adresse: https://www.juliajunge.de/handouts/ki-wuerfelt/
 - Auf der Übersicht: Bereich „KI verstehen“ (Eintrag in `werkzeuge.yml` und `bereiche.yml`)
 
 ## Aufbau
