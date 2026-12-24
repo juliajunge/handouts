@@ -43,7 +43,7 @@ Oben steht der Kopfbereich zwischen zwei `---`-Zeilen:
 titel: KI-Arbeitsprofile bauen
 label: Handout                 # kleines Etikett über dem Titel (optional)
 stand: 28. September 2026
-bild: drache-laptop.png        # Bild rechts neben dem Titel (optional)
+bild: drache-laptop.png        # Bild rechts neben dem Titel (optional), auch Vorschaubild beim Teilen
 bild_alt: Drache springt aus einem Laptop
 pdf_name: ki-arbeitsprofile-bauen   # Dateiname des PDFs (optional)
 kurzlink: kurz.link/profile    # erscheint im Druck in der Fußzeile (optional)
@@ -181,7 +181,7 @@ Ohne `kurz:` steht auf der Karte die `beschreibung` aus dem Handout – längere
 
 ## Sammelseiten (nicht verlinkt)
 
-Kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop, stehen in `sammelseiten.yml`. Von der Hauptübersicht aus sind sie nicht verlinkt – nur wer die Adresse kennt, kommt hin. Aufbau wie `bereiche.yml`, plus `pfad` (Adresse), `titel`, `label`, `einleitung` und optional `bild`. Einzelne Handouts aus einer Gruppe trägst du mit `- handout: registrierung/claude` ein.
+Kleine Übersichten mit ausgewählten Handouts, z. B. zum Verlinken im Workshop, stehen in `sammelseiten.yml`. Von der Hauptübersicht aus sind sie nicht verlinkt – nur wer die Adresse kennt, kommt hin. Aufbau wie `bereiche.yml`, plus `pfad` (Adresse), `titel`, `label`, `einleitung` und optional `bild` und `beschreibung` (ein Satz für Suchmaschinen). Einzelne Handouts aus einer Gruppe trägst du mit `- handout: registrierung/claude` ein.
 
 - Registrierung + KI-Training abschalten: https://www.juliajunge.de/handouts/registrierung/
 

@@ -16,10 +16,10 @@
 
 /* Fahrplan oben */
 .fahrplan { list-style: none; padding: 0; margin: 24px 0 32px; display: flex; flex-wrap: wrap; gap: 8px; }
-.fahrplan li { display: flex; align-items: center; gap: 8px; padding: 4px 16px 4px 4px; border-radius: 999px; background: var(--jj-offwhite); font-weight: 700; font-size: .9em; }
-.fahrplan li span { width: 28px; height: 28px; border-radius: 999px; background: var(--jj-white); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); padding-top: .1em; box-sizing: border-box; }
-.fahrplan li.offen { background: var(--jj-green-light); cursor: pointer; }
-.fahrplan li.offen:hover { background: var(--jj-orange); }
+.fahrplan button, .fahrplan .fahrplan-schleife { display: flex; align-items: center; gap: 8px; padding: 4px 16px 4px 4px; border-radius: 999px; background: var(--jj-offwhite); border: 0; color: var(--jj-black); font-family: inherit; line-height: inherit; font-weight: 700; font-size: .9em; }
+.fahrplan button span { width: 28px; height: 28px; border-radius: 999px; background: var(--jj-white); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); padding-top: .1em; box-sizing: border-box; }
+.fahrplan button:enabled { background: var(--jj-green-light); cursor: pointer; }
+.fahrplan button:enabled:hover { background: var(--jj-orange); }
 .fahrplan .fahrplan-schleife { background: transparent; padding-left: 8px; color: var(--jj-green-dark); }
 
 .startsatz { border: 2px solid var(--jj-green-dark); border-radius: 16px; padding: 16px 24px; margin-bottom: 8px; }
@@ -54,7 +54,7 @@ q { quotes: "„" "“"; font-weight: 700; }
 .knopf--orange { background: var(--jj-orange); }
 .knopf--orange:hover { background: var(--jj-green-light); }
 .knopf:disabled { opacity: .5; cursor: default; }
-.knopf:focus-visible, .fahrplan li:focus-visible, .token--wahl:focus-visible { outline: 3px solid var(--jj-green-dark); outline-offset: 2px; }
+.knopf:focus-visible, .fahrplan button:focus-visible, .token--wahl:focus-visible { outline: 3px solid var(--jj-green-dark); outline-offset: 2px; }
 .knopf-reihe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 
 /* Token-Bausteine */

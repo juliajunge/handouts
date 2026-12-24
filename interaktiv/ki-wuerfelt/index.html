@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wie KI ihre Antworten würfelt – interaktiv von Julia Junge</title>
 <meta name="description" content="Schritt für Schritt aufdecken, wie ein Sprachmodell Text in Token und Zahlen übersetzt, Wahrscheinlichkeiten berechnet und dann würfelt.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wandel gestalten – Julia Junge">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Wie KI ihre Antworten würfelt">
+<meta property="og:description" content="Schritt für Schritt aufdecken, wie ein Sprachmodell Text in Token und Zahlen übersetzt, Wahrscheinlichkeiten berechnet und dann würfelt.">
+<meta property="og:url" content="https://www.juliajunge.de/handouts/ki-wuerfelt/">
+<meta property="og:image" content="https://www.juliajunge.de/handouts/ki-wuerfelt/dragon-bausteine.png">
+<meta property="og:image:width" content="440">
+<meta property="og:image:height" content="440">
+<meta property="og:image:alt" content="Drache baut mit Bausteinen">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.juliajunge.de/handouts/ki-wuerfelt/">
 <link rel="icon" href="../vorlage/bilder/favicon.ico" sizes="48x48">
 <link rel="icon" href="../vorlage/bilder/favicon.svg" type="image/svg+xml">
@@ -15,7 +26,7 @@
 <body class="ki-wuerfelt">
 <main class="handout">
 
-  <nav class="zurueck nur-web"><a href="../">&larr; zurück zur Übersicht</a></nav>
+  <nav class="zurueck nur-web" aria-label="Zurück"><a href="../">&larr; zurück zur Übersicht</a></nav>
 
   <header class="kopf">
     <a href="https://www.juliajunge.de/"><img class="logo" src="../vorlage/bilder/logo-julia-junge.svg" alt="Julia Junge"></a>
@@ -38,11 +49,11 @@
     <p class="einstieg"><strong>KI sucht nicht. Sie rechnet – und würfelt.</strong> Generative KI wie ChatGPT schreibt ihre Antwort Stück für Stück. Für jedes einzelne Stück läuft dieselbe Kette ab. Deck sie hier Station für Station auf.</p>
 
     <ol class="fahrplan" aria-label="Die fünf Stationen">
-      <li data-ziel="1"><span>1</span> Zerlegen</li>
-      <li data-ziel="2"><span>2</span> Übersetzen</li>
-      <li data-ziel="3"><span>3</span> Rechnen</li>
-      <li data-ziel="4"><span>4</span> Abwägen</li>
-      <li data-ziel="5"><span>5</span> Würfeln</li>
+      <li><button type="button" data-ziel="1" disabled><span>1</span> Zerlegen</button></li>
+      <li><button type="button" data-ziel="2" disabled><span>2</span> Übersetzen</button></li>
+      <li><button type="button" data-ziel="3" disabled><span>3</span> Rechnen</button></li>
+      <li><button type="button" data-ziel="4" disabled><span>4</span> Abwägen</button></li>
+      <li><button type="button" data-ziel="5" disabled><span>5</span> Würfeln</button></li>
       <li class="fahrplan-schleife">&gt; und wieder von vorn</li>
     </ol>
 
@@ -62,7 +73,7 @@
       </div>
       <p>Die KI liest Text nicht Wort für Wort wie wir. Sie zerlegt ihn zuerst in <strong>Token</strong>: ganze Wörter, Wortstücke oder Satzzeichen. Häufige Wörter sind ein Token, seltene und lange Wörter werden zerschnitten.</p>
       <div class="buehne">
-        <div class="token-reihe" id="token-beispiel" aria-label="Der Beispielsatz in Token zerlegt"></div>
+        <div class="token-reihe" id="token-beispiel" role="group" aria-label="Der Beispielsatz in Token zerlegt"></div>
         <p class="buehne-notiz"><strong>6 Token</strong> für 5 Wörter: „dringend“ wird in zwei Stücke geteilt.</p>
         <hr class="buehne-trenner">
         <label class="feld-label" for="eigener-text">Probier es mit einem eigenen Satz</label>
@@ -88,7 +99,7 @@
       <div class="buehne">
         <h3 class="buehne-h3">Schritt 1: Jedes Token hat eine Nummer</h3>
         <p class="buehne-text">Die KI hat eine feste Liste aller Token, die sie kennt – wie ein Wörterbuch mit rund 100.000 Einträgen. Jeder Eintrag hat eine Nummer. Die Nummer selbst bedeutet nichts. Sie sagt nur, wo das Token in der Liste steht.</p>
-        <div class="token-reihe token-reihe--ids" id="token-ids" aria-label="Die Token des Beispielsatzes mit ihrer Nummer"></div>
+        <div class="token-reihe token-reihe--ids" id="token-ids" role="group" aria-label="Die Token des Beispielsatzes mit ihrer Nummer"></div>
         <hr class="buehne-trenner">
         <h3 class="buehne-h3">Schritt 2: Zu jeder Nummer gehört ein Platz in einer Wortwolke</h3>
         <p class="buehne-text">Beim Training hat die KI unvorstellbar viele Texte gelesen. Dabei hat sie für jedes Token Zahlen gelernt, die <strong>Gewichte</strong>. Sie legen fest, wo das Token in einer riesigen Wortwolke liegt. Token, die oft im gleichen Zusammenhang vorkommen, liegen nah beieinander: Sie sind <strong>eng verbunden</strong>. Token, die selten miteinander zu tun haben, liegen weit auseinander: Ihre Verbindung ist <strong>lose</strong>.</p>

@@ -3,6 +3,7 @@
 #   pfad:        Adresse unter …/handouts/, z. B. registrierung → https://www.juliajunge.de/handouts/registrierung/
 #                (darf nicht schon ein Handout sein)
 #   titel, label (Etikett über dem Titel), einleitung (optional)
+#   beschreibung: optional, ein Satz für Suchmaschinen und die Vorschau beim Teilen
 #   bild, bild_alt: optional, Pfad zu einem Bild in einem Handout-Ordner
 #   bereiche:    genau wie in bereiche.yml; einzelne Handouts einer Gruppe gehen auch, z. B. - handout: registrierung/claude
 
@@ -10,6 +11,7 @@
   titel: Registrierung bei KI-Tools
   label: Anleitungen
   einleitung: Hier findest du die Schritt-für-Schritt-Anleitungen für dein Gratis-Konto bei ChatGPT, Claude oder Mistral – und wie du das KI-Training mit deinen Chats abschaltest.
+  beschreibung: Schritt-für-Schritt-Anleitungen für dein Gratis-Konto bei ChatGPT, Claude oder Mistral, mit den wichtigsten Datenschutz-Einstellungen.
   bild: registrierung/claude/dragon-willkommen.png
   bild_alt: Drache winkt zur Begrüßung
   bereiche:

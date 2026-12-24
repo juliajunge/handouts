@@ -849,3 +849,14 @@ body.bilder .kernsatz { background: var(--jj-green-light); padding: 24px 28px; m
 @media print {
   .baukasten-danach { width: 90%; max-width: none; }
 }
+
+/* Barrierefreiheit in der Webansicht: sichtbarer Tastatur-Fokus an schiebbaren Tabellen,
+   lange Wörter trennen und Karten nicht breiter als der Bildschirm (Handy, starker Zoom) */
+@media screen {
+  .matrix-rahmen:focus-visible, .tabelle-rahmen:focus-visible, .vergleich-rahmen:focus-visible, .funktionen-rahmen:focus-visible { outline: 3px solid var(--jj-green-dark); outline-offset: 2px; }
+}
+@media screen and (max-width: 560px) {
+  .hero-text { min-width: 0; }
+  .handout h1, .handout h2 { hyphens: auto; hyphenate-limit-chars: 10 5 5; overflow-wrap: break-word; }
+  .karten { grid-template-columns: minmax(0, 1fr); }
+}

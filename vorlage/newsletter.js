@@ -14,7 +14,7 @@ document.querySelectorAll("form[data-newsletter]").forEach(function (form) {
     var ok = feld.validity.valid;
     form.querySelector("#" + feld.id + "-fehler").textContent = ok ? "" :
       feld.validity.valueMissing ? "Dieses Feld darf nicht leer sein." : "Bitte prüf deine E-Mail-Adresse.";
-    feld.toggleAttribute("aria-invalid", !ok);
+    feld.setAttribute("aria-invalid", ok ? "false" : "true");
     return ok;
   }
   felder.forEach(function (feld) { feld.addEventListener("change", function () { pruefen(feld); }); });

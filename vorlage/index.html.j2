@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ titel }} – Julia Junge</title>
+{% if beschreibung %}<meta name="description" content="{{ beschreibung }}">{% endif %}
+{% set og_art = "website" %}{% include "teilen.html.j2" %}
 <link rel="canonical" href="{{ adresse }}{{ pfad }}">
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ basis }}vorlage/bilder/favicon.svg" type="image/svg+xml">

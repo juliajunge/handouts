@@ -5,6 +5,7 @@ Aufruf:  python build.py            (Webseiten + PDFs)
 """
 
 import hashlib
+import html as html_modul
 import os
 import re
 import shutil
@@ -16,6 +17,7 @@ from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 from markdown_it import MarkdownIt
 from mdit_py_plugins.container import container_plugin
+from PIL import Image
 
 from word import schreibe_word
 
@@ -54,7 +56,7 @@ def markdown():
     container(md, "schritte", lambda t: '<div class="schritte schritte--untereinander">\n' if t == "untereinander" else '<div class="schritte">\n')
     container(
         md, "tipp",
-        lambda _: '<aside class="tipp"><img class="tipp-icon" src="../vorlage/bilder/icon-tipp.svg" alt="">\n<div class="tipp-text">\n',
+        lambda _: '<aside class="tipp" role="note"><img class="tipp-icon" src="../vorlage/bilder/icon-tipp.svg" alt="">\n<div class="tipp-text">\n',
         "</div></aside>\n",
     )
     container(md, "canvas", lambda _: '<section class="canvas">\n', "</section>\n")
@@ -120,6 +122,31 @@ def lies_handout(ordner):
     return daten, m.group(2)
 
 
+def teilen_bild(ordner, bild, alt=""):
+    """Vorschaubild beim Teilen (LinkedIn, WhatsApp …): kleines JPEG teilen.jpg neben der Seite, weil
+    große PNGs dort oft nicht angezeigt werden. Ohne Bild gibt es keine Vorschau."""
+    if not bild:
+        return None
+    with Image.open(bild) as original:
+        rgba = original.convert("RGBA")
+    rgba.thumbnail((1200, 1200))
+    flaeche = Image.new("RGB", rgba.size, "white")
+    flaeche.paste(rgba, mask=rgba.getchannel("A"))
+    flaeche.save(ordner / "teilen.jpg", quality=82, optimize=True)
+    return {"pfad": (ordner / "teilen.jpg").relative_to(SITE).as_posix(),
+            "breite": rgba.width, "hoehe": rgba.height, "alt": alt}
+
+
+def erstes_bild(html):
+    """Dateiname und Alt-Text des ersten eigenen Bildes im Handout (ohne Symbole aus vorlage/)."""
+    for tag in re.findall(r"<img[^>]*>", html):
+        src = re.search(r'src="([^":]+)"', tag)
+        if src and "vorlage/" not in src.group(1) and not src.group(1).endswith(".svg"):
+            alt = re.search(r'alt="([^"]*)"', tag)
+            return html_modul.unescape(src.group(1)), html_modul.unescape(alt.group(1)) if alt else ""
+    return "", ""
+
+
 def baue_seiten():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -151,8 +178,10 @@ def baue_seiten():
 
         ziel = SITE / daten["slug"]
         shutil.copytree(ordner, ziel, ignore=shutil.ignore_patterns("*.md"))
+        bild, bild_alt = (daten["bild"], daten["bild_alt"]) if daten["bild"] else erstes_bild(html)
+        teilen = teilen_bild(ziel, ziel / bild if bild else None, bild_alt)
         (ziel / "index.html").write_text(
-            seite.render(**daten, inhalt=Markup(html), anhang=Markup(anhang)), encoding="utf-8"
+            seite.render(**daten, teilen=teilen, inhalt=Markup(html), anhang=Markup(anhang)), encoding="utf-8"
         )
         if daten["word_datei"]:
             schreibe_word(md.parse(text), daten, ziel / daten["word_datei"])
@@ -230,6 +259,7 @@ def baue_sammelseiten(vorlage, eintraege, alle, werkzeuge):
                 sys.exit(f"sammelseiten.yml: Bild '{bild}' gibt es nicht unter handouts/")
         (ziel / "index.html").write_text(
             vorlage.render(titel=s["titel"], label=s.get("label", "Material"), einleitung=s.get("einleitung", ""),
+                           beschreibung=s.get("beschreibung", ""), teilen=teilen_bild(ziel, SITE / bild if bild else None, s.get("bild_alt", "")),
                            bild=bild, bild_alt=s.get("bild_alt", ""), basis=basis, pfad=f"{pfad}/", sprungmarken=False,
                            bereiche=bereiche, handouts=[], werkzeuge=[]),
             encoding="utf-8",

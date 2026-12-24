@@ -16,3 +16,22 @@ document.querySelectorAll(".inhalt pre").forEach(function (pre) {
   kasten.appendChild(knopf);
   kasten.appendChild(pre);
 });
+
+/* Breite Tabellen lassen sich auf kleinen Bildschirmen seitlich schieben. Damit das auch mit der Tastatur
+   geht, werden sie mit Tab erreichbar, aber nur, solange wirklich etwas übersteht. */
+(function () {
+  var rahmen = document.querySelectorAll(".matrix-rahmen, .tabelle-rahmen, .vergleich-rahmen, .funktionen-rahmen");
+  function pruefen() {
+    rahmen.forEach(function (r) {
+      if (r.scrollWidth > r.clientWidth + 1) {
+        r.tabIndex = 0;
+        r.setAttribute("role", "group");
+        r.setAttribute("aria-label", "Tabelle, seitlich verschiebbar");
+      } else {
+        ["tabindex", "role", "aria-label"].forEach(function (name) { r.removeAttribute(name); });
+      }
+    });
+  }
+  pruefen();
+  window.addEventListener("resize", pruefen);
+})();

@@ -638,7 +638,7 @@
   neuStart();
 
   /* ---------- Aufdecken ---------- */
-  var fahrplan = document.querySelectorAll(".fahrplan li[data-ziel]");
+  var fahrplan = document.querySelectorAll(".fahrplan button");
   function oeffne(nr, scrollen) {
     var station = $("station-" + nr);
     if (!station) return;
@@ -649,25 +649,18 @@
     document.dispatchEvent(new Event("station-offen"));
     var vorher = $("station-" + (nr - 1));
     if (vorher) { var k = vorher.querySelector(".weiter"); if (k) k.hidden = true; }
-    fahrplan.forEach(function (li) {
-      if (parseInt(li.dataset.ziel, 10) <= nr) {
-        li.classList.add("offen");
-        li.tabIndex = 0;
-        li.setAttribute("role", "link");
-      }
+    fahrplan.forEach(function (knopf) {
+      if (parseInt(knopf.dataset.ziel, 10) <= nr) knopf.disabled = false;
     });
     if (scrollen) station.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
   }
   document.querySelectorAll(".weiter").forEach(function (knopf) {
     knopf.addEventListener("click", function () { oeffne(parseInt(knopf.dataset.oeffnet, 10), true); });
   });
-  fahrplan.forEach(function (li) {
-    function springe() {
-      if (!li.classList.contains("offen")) return;
-      $("station-" + li.dataset.ziel).scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
-    }
-    li.addEventListener("click", springe);
-    li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); springe(); } });
+  fahrplan.forEach(function (knopf) {
+    knopf.addEventListener("click", function () {
+      $("station-" + knopf.dataset.ziel).scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+    });
   });
   oeffne(1, false);
   $("alles-aufdecken").addEventListener("click", function () {

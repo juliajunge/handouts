@@ -1,0 +1,13 @@
+{# Vorschau beim Teilen (LinkedIn, Mastodon, WhatsApp …). Das Bild macht build.py aus dem Bild im Kopfbereich,
+   sonst aus dem ersten Bild im Handout. #}
+<meta property="og:type" content="{{ og_art|default('article') }}">
+<meta property="og:site_name" content="Wandel gestalten – Julia Junge">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="{{ titel }}">
+{% if beschreibung %}<meta property="og:description" content="{{ beschreibung }}">
+{% endif %}<meta property="og:url" content="{{ adresse }}{{ pfad|default(slug ~ '/') }}">
+{% if teilen %}<meta property="og:image" content="{{ adresse }}{{ teilen.pfad }}">
+<meta property="og:image:width" content="{{ teilen.breite }}">
+<meta property="og:image:height" content="{{ teilen.hoehe }}">
+{% if teilen.alt %}<meta property="og:image:alt" content="{{ teilen.alt }}">
+{% endif %}{% endif %}<meta name="twitter:card" content="summary_large_image">
